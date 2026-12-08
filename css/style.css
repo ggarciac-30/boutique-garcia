@@ -797,28 +797,33 @@ header p {
   .xs-ribbon { font-size: 9px; }
 }
 
-/* Gorrito navideño sobre el botón de WhatsApp (temporada) */
-.wa-hat {
-  position: absolute;
-  top: -22px;
-  left: -8px;
-  width: 46px;
-  height: auto;
-  transform: rotate(-18deg);
-  pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
-}
-
-/* Botón de WhatsApp circular (solo ícono). El texto "Haz tu pedido"
-   queda oculto a la vista pero lo siguen leyendo los lectores de
-   pantalla. Para volver al botón alargado, borra este bloque. */
-.wa-float {
-  width: 60px;
-  height: 60px;
+/* Botón de WhatsApp navideño: imagen del logo con gorro de Santa,
+   sin círculo verde detrás. Se balancea suave, como si colgara el
+   gorro, y da un pequeño salto cada pocos segundos. */
+.wa-float.wa-float--xmas {
+  width: 84px;
+  height: 84px;
   padding: 0;
   gap: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  right: 12px;
+  bottom: 14px;
   justify-content: center;
-  border-radius: 50%;
+  transform-origin: 50% 85%;
+  animation: wa-xmas 4s ease-in-out infinite;
+}
+.wa-float--xmas img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
+}
+.wa-float.wa-float--xmas:hover {
+  box-shadow: none;
+  animation: none;
+  transform: scale(1.08) rotate(-4deg);
 }
 .wa-text {
   position: absolute;
@@ -827,4 +832,17 @@ header p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.wa-hat { top: -27px; left: -8px; width: 74px; transform: rotate(-8deg); }
+@keyframes wa-xmas {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  10%      { transform: rotate(-6deg) translateY(-6px); }
+  20%      { transform: rotate(5deg)  translateY(0); }
+  30%      { transform: rotate(-3deg); }
+  40%      { transform: rotate(2deg); }
+  50%      { transform: rotate(0deg); }
+}
+@media (max-width: 700px) {
+  .wa-float.wa-float--xmas { width: 76px; height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float.wa-float--xmas { animation: none; }
+}
