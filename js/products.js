@@ -206,6 +206,7 @@ const PRODUCTS = [
 {
     img:    'images/jeans-gap-denim-soft-wear-verde.jpg',
     nombre: 'Jeans GAP Denim Soft Wear Verde',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Jean slim en denim suave tono verde olivo claro.',
     cat:    'Jeans',
     price:  '$1,200.00',
@@ -215,6 +216,7 @@ const PRODUCTS = [
 {
     img:    'images/jeans-levis-505-azul-medio.jpg',
     nombre: 'Jeans Levi\'s 505 Azul Medio',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Jean regular fit en lavado medio clásico.',
     cat:    'Jeans',
     price:  '$840.00',
@@ -233,6 +235,7 @@ const PRODUCTS = [
 {
     img:    'images/pantalon-gap-khaki-slim-olivo.jpg',
     nombre: 'Pantalón GAP Khaki Slim Olivo',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Chino slim fit color olivo oscuro.',
     cat:    'Jeans',
     price:  '$1,440.00',
@@ -308,6 +311,7 @@ const PRODUCTS = [
 {
     img:    'images/polo-u.s.-polo-assn.-azul-performance.jpg',
     nombre: 'Polo U.S. Polo Assn. Azul Performance',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Polo performance piqué en azul medio.',
     cat:    'Playera',
     price:  '$600.00',
@@ -317,6 +321,7 @@ const PRODUCTS = [
 {
     img:    'images/polo-u.s.-polo-assn.-azul-petroleo.jpg',
     nombre: 'Polo U.S. Polo Assn. Azul Petróleo',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Polo slim fit en azul petróleo con logo small.',
     cat:    'Playera',
     price:  '$600.00',
@@ -353,6 +358,7 @@ const PRODUCTS = [
 {
     img:    'images/polo-u.s.-polo-assn.-verde-bosque.jpg',
     nombre: 'Polo U.S. Polo Assn. Verde Bosque',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Polo performance piqué en verde cazador.',
     cat:    'Playera',
     price:  '$600.00',
@@ -362,6 +368,7 @@ const PRODUCTS = [
 {
     img:    'images/polo-u.s.-polo-assn.-vino.jpg',
     nombre: 'Polo U.S. Polo Assn. Vino',
+    activo: false,   // vendido / retirado (dic 2026)
     desc:   'Polo de piqué luxury feel en vino.',
     cat:    'Playera',
     price:  '$600.00',

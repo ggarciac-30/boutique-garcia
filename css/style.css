@@ -746,3 +746,53 @@ header p {
 @media (prefers-reduced-motion: reduce) {
   .promo-sticker { animation: none; transform: rotate(-6deg); }
 }
+/* ── Temporada Navidad / Año Nuevo ─────────────────────────
+   Sticker "Precios congelados" (reemplaza al de El Buen Fin).
+   Hereda posición y animación de .promo-sticker. */
+.xmas-sticker {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9b2c3a 0%, #6e1824 70%, #561320 100%);
+  border: 3px solid var(--gold);
+  box-shadow: inset 0 0 0 4px #6e1824, inset 0 0 0 5px var(--gold-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+.xs-top {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 2px;
+}
+.xs-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 0.95;
+}
+.xs-ribbon {
+  margin-top: 6px;
+  padding: 3px 9px;
+  background: var(--warm-white);
+  color: #6e1824;
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .xmas-sticker { width: 116px; height: 116px; }
+  .xs-main { font-size: 18px; }
+  .xs-ribbon { font-size: 9px; }
+}
