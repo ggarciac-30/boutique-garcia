@@ -724,7 +724,7 @@ header p {
 .promo-sticker {
   position: fixed;
   right: 22px;
-  bottom: 80px;
+  bottom: 108px;
   width: 140px;
   height: auto;
   z-index: 998;
@@ -741,7 +741,7 @@ header p {
   50%      { transform: rotate(-6deg) translateY(-6px); }
 }
 @media (max-width: 700px) {
-  .promo-sticker { width: 120px; right: 30px; bottom: 76px; }
+  .promo-sticker { width: 120px; right: 14px; bottom: 104px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .promo-sticker { animation: none; transform: rotate(-6deg); }
@@ -808,3 +808,23 @@ header p {
   pointer-events: none;
   filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
 }
+
+/* Botón de WhatsApp circular (solo ícono). El texto "Haz tu pedido"
+   queda oculto a la vista pero lo siguen leyendo los lectores de
+   pantalla. Para volver al botón alargado, borra este bloque. */
+.wa-float {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.wa-text {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.wa-hat { top: -24px; left: -6px; width: 44px; }
