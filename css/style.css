@@ -798,8 +798,9 @@ header p {
 }
 
 /* Botón de WhatsApp navideño: imagen del logo con gorro de Santa,
-   sin círculo verde detrás. Se balancea suave, como si colgara el
-   gorro, y da un pequeño salto cada pocos segundos. */
+   sin círculo verde detrás. Ciclo de 5 s (estudio de movimiento):
+   reposo → se inclina a la izquierda (anticipación) → rebota y se
+   estira a la derecha → se asienta con dos destellos. */
 .wa-float.wa-float--xmas {
   width: 84px;
   height: 84px;
@@ -811,20 +812,87 @@ header p {
   right: 12px;
   bottom: 14px;
   justify-content: center;
-  transform-origin: 50% 85%;
-  animation: wa-xmas 4s ease-in-out infinite;
+  overflow: visible;
+  animation: none;
 }
 .wa-float--xmas img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
+  transform-origin: 50% 90%;
+  animation: wa-xmas 5s ease-in-out infinite;
 }
-.wa-float.wa-float--xmas:hover {
-  box-shadow: none;
-  animation: none;
-  transform: scale(1.08) rotate(-4deg);
+@keyframes wa-xmas {
+  0%, 60%, 100% { transform: rotate(0) scale(1, 1) translateY(0); }   /* reposo */
+  68%  { transform: rotate(-9deg) scale(1, 1) translateY(0); }        /* anticipación */
+  76%  { transform: rotate(7deg) scale(1.06, 0.94) translateY(-6px); }/* rebote / estiramiento */
+  84%  { transform: rotate(-3deg) scale(0.98, 1.02) translateY(0); }
+  92%  { transform: rotate(1deg) scale(1, 1) translateY(0); }         /* se asienta */
 }
+
+/* Destellos dorados que aparecen al asentarse */
+.wa-spark {
+  position: absolute;
+  color: #e0b84a;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(255,242,117,0.8);
+  animation: wa-spark 5s ease-out infinite;
+}
+.wa-spark--1 { top: 4px; left: -6px; }
+.wa-spark--2 { bottom: 10px; right: -6px; animation-delay: 0.25s; }
+@keyframes wa-spark {
+  0%, 84%, 100% { opacity: 0; transform: scale(0); }
+  90% { opacity: 1; transform: scale(1.25); }
+  95% { opacity: 1; transform: scale(1); }
+}
+
+/* Globo de llamada a la acción: aparece a los 2 s, se va solo a los
+   10 s para no tapar productos, y vuelve al pasar el mouse. */
+.wa-tip {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  opacity: 0;
+  pointer-events: none;
+  animation: wa-tip 10s ease forwards;
+}
+.wa-tip::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--warm-white);
+  transform: translateY(-50%) rotate(45deg);
+}
+@keyframes wa-tip {
+  0%, 20%  { opacity: 0; }
+  25%, 90% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+/* Interacción: al pasar el mouse se queda en el estado "asentado"
+   con brillo; al tocar se hunde un poco (retroalimentación). */
+.wa-float.wa-float--xmas:hover { transform: scale(1.08); box-shadow: none; }
+.wa-float--xmas:hover img { animation: none; }
+.wa-float--xmas:hover .wa-spark { animation: none; opacity: 1; transform: scale(1); }
+.wa-float--xmas:hover .wa-tip { animation: none; opacity: 1; }
+.wa-float.wa-float--xmas:active { transform: scale(0.92); }
+
 .wa-text {
   position: absolute;
   width: 1px; height: 1px;
@@ -832,17 +900,11 @@ header p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-@keyframes wa-xmas {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  10%      { transform: rotate(-6deg) translateY(-6px); }
-  20%      { transform: rotate(5deg)  translateY(0); }
-  30%      { transform: rotate(-3deg); }
-  40%      { transform: rotate(2deg); }
-  50%      { transform: rotate(0deg); }
-}
 @media (max-width: 700px) {
   .wa-float.wa-float--xmas { width: 76px; height: 76px; }
+  .wa-tip { font-size: 12px; padding: 6px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wa-float.wa-float--xmas { animation: none; }
+  .wa-float--xmas img, .wa-spark { animation: none; }
+  .wa-tip { animation: none; opacity: 1; }
 }
