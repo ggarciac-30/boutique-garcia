@@ -863,6 +863,8 @@ header p {
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  line-height: 1.35;
+  text-align: right;
   padding: 8px 12px;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.15);
@@ -958,4 +960,83 @@ header p {
   78%       { opacity: 1; transform: translate(0, -12px) scale(1) rotate(-4deg); }
   79.5%     { opacity: 1; transform: translate(0, -10px) scale(1) rotate(0); }
   81%, 100% { opacity: 0; transform: translate(26px, 20px) scale(0.2); }
+}
+
+/* Globo del botón: primera línea más ligera, segunda en negritas */
+.wa-tip { font-weight: 500; }
+.wa-tip b { font-weight: 700; color: var(--emerald); }
+
+/* ── Reno con trineo que cruza el encabezado (una vez al cargar) ──
+   Vuela de izquierda a derecha en ~10 s, con un leve sube y baja,
+   arrastrando el letrero de precios congelados. Termina fuera de la
+   pantalla y no vuelve a pasar hasta que se recarga la página. */
+header { position: relative; overflow: hidden; }
+.sleigh-run {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateX(-110%);
+  animation: sleigh-fly 10s cubic-bezier(.45,.05,.55,.95) 1.2s forwards;
+}
+.sleigh-svg {
+  width: 170px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+  animation: sleigh-bob 1.1s ease-in-out infinite;
+}
+.sleigh-banner {
+  background: var(--warm-white);
+  color: #8f1d28;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transform: rotate(-2deg);
+  animation: banner-flap 1.1s ease-in-out infinite;
+}
+.sleigh-banner span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--emerald-deep);
+}
+.reindeer { transform-origin: 150px 44px; animation: deer-gallop 0.55s ease-in-out infinite; }
+@keyframes sleigh-fly {
+  0%   { transform: translate(-110%, 0); }
+  25%  { transform: translate(15vw, 10px); }
+  50%  { transform: translate(45vw, -2px); }
+  75%  { transform: translate(75vw, 8px); }
+  100% { transform: translate(110vw, -6px); }
+}
+@keyframes sleigh-bob   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes banner-flap  { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(1.5deg) translateY(2px); } }
+@keyframes deer-gallop  { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-4deg) translateY(-2px); } }
+@media (max-width: 700px) {
+  .sleigh-run { top: 0; }
+  .sleigh-svg { width: 130px; }
+  .sleigh-banner { font-size: 15px; padding: 4px 8px; }
+  .sleigh-banner span { font-size: 8px; }
+  @keyframes sleigh-fly {
+    0%   { transform: translate(-110%, 0); }
+    50%  { transform: translate(20vw, 6px); }
+    100% { transform: translate(110vw, -4px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-run { display: none; }
 }

@@ -37,6 +37,43 @@
 
   <!-- ── HEADER ── -->
   <header>
+    <!-- Reno navideño: cruza el encabezado UNA vez al cargar la página
+         con el anuncio de precios congelados. Para quitarlo, borra este
+         bloque. -->
+    <div class="sleigh-run" aria-hidden="true">
+      <div class="sleigh-banner">❄ Precios congelados <span>hasta el 31 de diciembre</span></div>
+      <svg class="sleigh-svg" viewBox="0 0 210 80">
+        <!-- cuerda del letrero -->
+        <path d="M0 34 C4 38 8 38 12 36" stroke="#e0b84a" stroke-width="1.5" fill="none"/>
+        <!-- trineo -->
+        <path d="M12 26 C10 18 18 16 20 24 L22 30 L62 30 C70 30 74 36 72 44 L68 54 L20 54 C14 54 10 48 12 40 Z" fill="#c41f2c"/>
+        <path d="M22 34 L66 34" stroke="#e0b84a" stroke-width="2"/>
+        <circle cx="34" cy="24" r="9" fill="#7a4a2b"/>
+        <rect x="40" y="18" width="12" height="12" rx="1.5" fill="#1f6f5c"/>
+        <rect x="45" y="18" width="2.5" height="12" fill="#e0b84a"/>
+        <path d="M24 54 L22 62 M60 54 L62 62" stroke="#e0b84a" stroke-width="2.5"/>
+        <path d="M8 62 L74 62 C82 62 84 54 78 52" stroke="#e0b84a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- riendas -->
+        <path d="M70 38 C100 46 120 44 142 40" stroke="#e0b84a" stroke-width="1.3" fill="none"/>
+        <!-- reno -->
+        <g class="reindeer">
+          <path d="M128 46 L114 58 M131 48 L120 62" stroke="#6b4329" stroke-width="4" stroke-linecap="round"/>
+          <path d="M166 48 L182 56 M162 50 L176 63" stroke="#6b4329" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="148" cy="44" rx="24" ry="11" fill="#8a5a3b"/>
+          <path d="M125 40 C120 36 120 33 124 34" stroke="#f3eadf" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M162 40 C166 32 170 26 176 20 L182 24 C178 32 174 40 168 46 Z" fill="#8a5a3b"/>
+          <ellipse cx="184" cy="19" rx="10" ry="6.5" fill="#8a5a3b"/>
+          <circle cx="195" cy="20" r="3.6" fill="#ff3344"/>
+          <circle cx="186" cy="16" r="1.3" fill="#14231f"/>
+          <path d="M178 14 L174 9" stroke="#6b4329" stroke-width="3" stroke-linecap="round"/>
+          <path d="M182 13 C180 6 182 0 186 -2 M181 7 L176 3 M184 2 L189 -1
+                   M186 13 C188 7 192 3 197 2 M190 6 L193 1"
+                stroke="#c9a96e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="140" y="34" width="6" height="21" rx="2" fill="#c41f2c"/>
+          <circle cx="143" cy="57" r="3" fill="#e0b84a"/>
+        </g>
+      </svg>
+    </div>
     <div class="header-ornament">✦ Colección Exclusiva ✦</div>
     <h1>Boutique <em>Garcia</em></h1>
     <p>Nuevas colecciones disponibles</p>
@@ -109,18 +146,11 @@
   <div class="grid" id="grid"></div>
 
   <!-- ── WHATSAPP FLOAT ── -->
-  <!-- Sticker de temporada (Navidad / Año Nuevo). Para retirarlo en enero,
-       borra este bloque <div> y el <script src="js/nieve.js"> de abajo. -->
-  <div class="promo-sticker xmas-sticker" role="img" aria-label="Navidad: precios congelados hasta el 31 de diciembre">
-    <span class="xs-top">❄ Navidad 2026 ❄</span>
-    <span class="xs-main">Precios<br>congelados</span>
-    <span class="xs-ribbon">hasta el 31 dic</span>
-  </div>
   <!-- Botón de WhatsApp navideño (imagen con gorro). Abre WhatsApp con
        un mensaje de pedido navideño ya escrito. Para volver al botón
        normal en enero, restaura este bloque desde git (rama main). -->
   <a class="wa-float wa-float--xmas" href="https://wa.me/5215537949345?text=%C2%A1Hola%21%20%F0%9F%8E%84%20Quiero%20hacer%20mi%20pedido%20navide%C3%B1o.%20%C2%BFMe%20pueden%20ayudar%20con%20los%20productos%20disponibles%3F" target="_blank" rel="noopener" aria-label="Haz tu pedido navideño por WhatsApp">
-    <span class="wa-tip" aria-hidden="true">🎄 ¡Haz tu pedido navideño!</span>
+    <span class="wa-tip" aria-hidden="true">🎄 Precios congelados hasta el 31 dic<br><b>¡Haz tu pedido navideño!</b></span>
     <img src="images/whatsapp-navidad.png" alt="" width="84" height="84">
     <!-- Regalo que aparece cuando el botón termina su paseo -->
     <svg class="wa-gift" viewBox="0 0 40 40" aria-hidden="true">
