@@ -724,7 +724,7 @@ header p {
 .promo-sticker {
   position: fixed;
   right: 22px;
-  bottom: 108px;
+  bottom: 120px;
   width: 140px;
   height: auto;
   z-index: 998;
@@ -741,7 +741,7 @@ header p {
   50%      { transform: rotate(-6deg) translateY(-6px); }
 }
 @media (max-width: 700px) {
-  .promo-sticker { width: 120px; right: 14px; bottom: 104px; }
+  .promo-sticker { width: 120px; right: 14px; bottom: 116px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .promo-sticker { animation: none; transform: rotate(-6deg); }
@@ -827,4 +827,4 @@ header p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.wa-hat { top: -24px; left: -6px; width: 44px; }
+.wa-hat { top: -27px; left: -8px; width: 74px; transform: rotate(-8deg); }
